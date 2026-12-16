@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Namespace="Org.OData.Core.V1" Alias="Core"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Measures.V1.xml">
+    <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Capabilities.V1.xml">
+    <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+  </edmx:Reference>
+
+  <edmx:DataServices>
+    <Schema Namespace="com.sap.gateway.srvd.zui_purchasereq_o4.v0001" Alias="SAP__self" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+
+      <EntityType Name="PurchaseRequisitionType">
+        <Key>
+          <PropertyRef Name="ReqUuid"/>
+        </Key>
+        <Property Name="ReqUuid" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="ReqId" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Description" Type="Edm.String" MaxLength="120"/>
+        <Property Name="Requester" Type="Edm.String" MaxLength="12"/>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10"/>
+        <Property Name="CostCenterName" Type="Edm.String" MaxLength="120"/>
+        <Property Name="BudgetLimit" Type="Edm.Decimal" Precision="15" Scale="2"/>
+        <Property Name="TotalAmount" Type="Edm.Decimal" Precision="15" Scale="2"/>
+        <Property Name="CurrencyCode" Type="Edm.String" MaxLength="5"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="1"/>
+        <Property Name="StatusText" Type="Edm.String" MaxLength="40"/>
+        <Property Name="StatusCriticality" Type="Edm.Byte"/>
+        <Property Name="Approver" Type="Edm.String" MaxLength="12"/>
+        <Property Name="DecisionNote" Type="Edm.String" MaxLength="255"/>
+        <Property Name="DecidedAt" Type="Edm.DateTimeOffset" Precision="0"/>
+        <Property Name="CreatedAt" Type="Edm.DateTimeOffset" Precision="0"/>
+        <Property Name="SubmitEnabled" Type="Edm.Boolean"/>
+        <Property Name="ApproveEnabled" Type="Edm.Boolean"/>
+        <Property Name="RejectEnabled" Type="Edm.Boolean"/>
+        <Property Name="DeleteHidden" Type="Edm.Boolean"/>
+        <NavigationProperty Name="_Item" Type="Collection(SAP__self.PurchaseRequisitionItemType)" Partner="_Requisition"/>
+        <NavigationProperty Name="_CostCenter" Type="SAP__self.CostCenterType">
+          <ReferentialConstraint Property="CostCenter" ReferencedProperty="CostCenter"/>
+        </NavigationProperty>
+        <NavigationProperty Name="_Status" Type="SAP__self.ApprovalStatusType">
+          <ReferentialConstraint Property="Status" ReferencedProperty="Status"/>
+        </NavigationProperty>
+      </EntityType>
+
+      <EntityType Name="PurchaseRequisitionItemType">
+        <Key>
+          <PropertyRef Name="ItemUuid"/>
+        </Key>
+        <Property Name="ItemUuid" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="ReqUuid" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="ItemNo" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Material" Type="Edm.String" MaxLength="18"/>
+        <Property Name="ItemText" Type="Edm.String" MaxLength="120"/>
+        <Property Name="Plant" Type="Edm.String" MaxLength="4"/>
+        <Property Name="Quantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
+        <Property Name="Uom" Type="Edm.String" MaxLength="3"/>
+        <Property Name="UnitPrice" Type="Edm.Decimal" Precision="15" Scale="2"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="15" Scale="2"/>
+        <Property Name="CurrencyCode" Type="Edm.String" MaxLength="5"/>
+        <Property Name="DeliveryDate" Type="Edm.Date"/>
+        <NavigationProperty Name="_Requisition" Type="SAP__self.PurchaseRequisitionType" Partner="_Item">
+          <ReferentialConstraint Property="ReqUuid" ReferencedProperty="ReqUuid"/>
+        </NavigationProperty>
+      </EntityType>
+
+      <EntityType Name="CostCenterType">
+        <Key>
+          <PropertyRef Name="CostCenter"/>
+        </Key>
+        <Property Name="CostCenter" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="CostCenterName" Type="Edm.String" MaxLength="120"/>
+        <Property Name="Department" Type="Edm.String" MaxLength="40"/>
+        <Property Name="BudgetLimit" Type="Edm.Decimal" Precision="15" Scale="2"/>
+        <Property Name="CurrencyCode" Type="Edm.String" MaxLength="5"/>
+        <Property Name="Approver" Type="Edm.String" MaxLength="12"/>
+      </EntityType>
+
+      <EntityType Name="ApprovalStatusType">
+        <Key>
+          <PropertyRef Name="Status"/>
+        </Key>
+        <Property Name="Status" Type="Edm.String" MaxLength="1" Nullable="false"/>
+        <Property Name="StatusText" Type="Edm.String" MaxLength="40"/>
+      </EntityType>
+
+      <Action Name="submit" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.PurchaseRequisitionType" Nullable="false"/>
+        <ReturnType Type="SAP__self.PurchaseRequisitionType" Nullable="false"/>
+      </Action>
+
+      <Action Name="approve" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.PurchaseRequisitionType" Nullable="false"/>
+        <Parameter Name="decision_note" Type="Edm.String" MaxLength="255"/>
+        <ReturnType Type="SAP__self.PurchaseRequisitionType" Nullable="false"/>
+      </Action>
+
+      <Action Name="reject" IsBound="true" EntitySetPath="_it">
+        <Parameter Name="_it" Type="SAP__self.PurchaseRequisitionType" Nullable="false"/>
+        <Parameter Name="decision_note" Type="Edm.String" MaxLength="255"/>
+        <ReturnType Type="SAP__self.PurchaseRequisitionType" Nullable="false"/>
+      </Action>
+
+      <EntityContainer Name="Container">
+        <EntitySet Name="PurchaseRequisition" EntityType="SAP__self.PurchaseRequisitionType">
+          <NavigationPropertyBinding Path="_Item" Target="PurchaseRequisitionItem"/>
+          <NavigationPropertyBinding Path="_CostCenter" Target="CostCenter"/>
+          <NavigationPropertyBinding Path="_Status" Target="ApprovalStatus"/>
+        </EntitySet>
+        <EntitySet Name="PurchaseRequisitionItem" EntityType="SAP__self.PurchaseRequisitionItemType">
+          <NavigationPropertyBinding Path="_Requisition" Target="PurchaseRequisition"/>
+        </EntitySet>
+        <EntitySet Name="CostCenter" EntityType="SAP__self.CostCenterType"/>
+        <EntitySet Name="ApprovalStatus" EntityType="SAP__self.ApprovalStatusType"/>
+      </EntityContainer>
+
+      <Annotations Target="SAP__self.submit(SAP__self.PurchaseRequisitionType)">
+        <Annotation Term="Core.OperationAvailable" Path="_it/SubmitEnabled"/>
+      </Annotations>
+
+      <Annotations Target="SAP__self.approve(SAP__self.PurchaseRequisitionType)">
+        <Annotation Term="Core.OperationAvailable" Path="_it/ApproveEnabled"/>
+      </Annotations>
+
+      <Annotations Target="SAP__self.approve(SAP__self.PurchaseRequisitionType)/decision_note">
+        <Annotation Term="Common.Label" String="Decision Note"/>
+      </Annotations>
+
+      <Annotations Target="SAP__self.reject(SAP__self.PurchaseRequisitionType)">
+        <Annotation Term="Core.OperationAvailable" Path="_it/RejectEnabled"/>
+      </Annotations>
+
+      <Annotations Target="SAP__self.reject(SAP__self.PurchaseRequisitionType)/decision_note">
+        <Annotation Term="Common.Label" String="Rejection Reason"/>
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+      </Annotations>
+
+      <Annotations Target="SAP__self.PurchaseRequisitionType/ReqUuid">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/SubmitEnabled">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/ApproveEnabled">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/RejectEnabled">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/DeleteHidden">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/StatusCriticality">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+
+      <Annotations Target="SAP__self.PurchaseRequisitionType/ReqId">
+        <Annotation Term="Common.Label" String="Requisition"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/Description">
+        <Annotation Term="Common.Label" String="Description"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/Requester">
+        <Annotation Term="Common.Label" String="Requester"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/CostCenter">
+        <Annotation Term="Common.Label" String="Cost Center"/>
+        <Annotation Term="Common.Text" Path="CostCenterName">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextLast"/>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="Cost Centers"/>
+            <PropertyValue Property="CollectionPath" String="CostCenter"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="CostCenter"/>
+                  <PropertyValue Property="ValueListProperty" String="CostCenter"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="CostCenterName"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="BudgetLimit"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/TotalAmount">
+        <Annotation Term="Common.Label" String="Total Amount"/>
+        <Annotation Term="Measures.ISOCurrency" Path="CurrencyCode"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/BudgetLimit">
+        <Annotation Term="Common.Label" String="Cost Center Budget"/>
+        <Annotation Term="Measures.ISOCurrency" Path="CurrencyCode"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/CurrencyCode">
+        <Annotation Term="Common.Label" String="Currency"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/Status">
+        <Annotation Term="Common.Label" String="Status"/>
+        <Annotation Term="Common.Text" Path="StatusText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.ValueListWithFixedValues" Bool="true"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="Approval Status"/>
+            <PropertyValue Property="CollectionPath" String="ApprovalStatus"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="Status"/>
+                  <PropertyValue Property="ValueListProperty" String="Status"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="StatusText"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/Approver">
+        <Annotation Term="Common.Label" String="Designated Approver"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/DecisionNote">
+        <Annotation Term="Common.Label" String="Decision Note"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/DecidedAt">
+        <Annotation Term="Common.Label" String="Decided At"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionType/CreatedAt">
+        <Annotation Term="Common.Label" String="Created At"/>
+      </Annotations>
+
+      <Annotations Target="SAP__self.PurchaseRequisitionType">
+        <Annotation Term="UI.DeleteHidden" Path="DeleteHidden"/>
+        <Annotation Term="Common.SemanticKey">
+          <Collection>
+            <PropertyPath>ReqId</PropertyPath>
+          </Collection>
+        </Annotation>
+
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Purchase Requisition"/>
+            <PropertyValue Property="TypeNamePlural" String="Purchase Requisitions"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="ReqId"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="Description"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>Status</PropertyPath>
+            <PropertyPath>CostCenter</PropertyPath>
+            <PropertyPath>Requester</PropertyPath>
+          </Collection>
+        </Annotation>
+
+        <Annotation Term="UI.PresentationVariant">
+          <Record Type="UI.PresentationVariantType">
+            <PropertyValue Property="SortOrder">
+              <Collection>
+                <Record Type="Common.SortOrderType">
+                  <PropertyValue Property="Property" PropertyPath="ReqId"/>
+                  <PropertyValue Property="Descending" Bool="true"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="Visualizations">
+              <Collection>
+                <AnnotationPath>@UI.LineItem</AnnotationPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+
+        <Annotation Term="UI.DataPoint" Qualifier="TotalAmountData">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Title" String="Total Amount"/>
+            <PropertyValue Property="Value" Path="TotalAmount"/>
+          </Record>
+        </Annotation>
+
+        <Annotation Term="UI.DataPoint" Qualifier="BudgetData">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Title" String="Cost Center Budget"/>
+            <PropertyValue Property="Value" Path="BudgetLimit"/>
+          </Record>
+        </Annotation>
+
+        <Annotation Term="UI.DataPoint" Qualifier="StatusData">
+          <Record Type="UI.DataPointType">
+            <PropertyValue Property="Title" String="Approval Status"/>
+            <PropertyValue Property="Value" Path="Status"/>
+            <PropertyValue Property="Criticality" Path="StatusCriticality"/>
+          </Record>
+        </Annotation>
+
+        <Annotation Term="UI.HeaderFacets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderTotal"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#TotalAmountData"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderBudget"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#BudgetData"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="HeaderStatus"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#StatusData"/>
+            </Record>
+          </Collection>
+        </Annotation>
+
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Submit for Approval"/>
+              <PropertyValue Property="Action" String="com.sap.gateway.srvd.zui_purchasereq_o4.v0001.submit"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Approve"/>
+              <PropertyValue Property="Action" String="com.sap.gateway.srvd.zui_purchasereq_o4.v0001.approve"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Reject"/>
+              <PropertyValue Property="Action" String="com.sap.gateway.srvd.zui_purchasereq_o4.v0001.reject"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Requisition"/>
+              <PropertyValue Property="Value" Path="ReqId"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Description"/>
+              <PropertyValue Property="Value" Path="Description"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Cost Center"/>
+              <PropertyValue Property="Value" Path="CostCenter"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Requester"/>
+              <PropertyValue Property="Value" Path="Requester"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Total Amount"/>
+              <PropertyValue Property="Value" Path="TotalAmount"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Cost Center Budget"/>
+              <PropertyValue Property="Value" Path="BudgetLimit"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Status"/>
+              <PropertyValue Property="Value" Path="Status"/>
+              <PropertyValue Property="Criticality" Path="StatusCriticality"/>
+              <PropertyValue Property="CriticalityRepresentation" EnumMember="UI.CriticalityRepresentationType/WithIcon"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Approver"/>
+              <PropertyValue Property="Value" Path="Approver"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+          </Collection>
+        </Annotation>
+
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Submit for Approval"/>
+              <PropertyValue Property="Action" String="com.sap.gateway.srvd.zui_purchasereq_o4.v0001.submit"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Approve"/>
+              <PropertyValue Property="Action" String="com.sap.gateway.srvd.zui_purchasereq_o4.v0001.approve"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Reject"/>
+              <PropertyValue Property="Action" String="com.sap.gateway.srvd.zui_purchasereq_o4.v0001.reject"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Requisition"/>
+              <PropertyValue Property="Value" Path="ReqId"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Description"/>
+              <PropertyValue Property="Value" Path="Description"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Cost Center"/>
+              <PropertyValue Property="Value" Path="CostCenter"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Requester"/>
+              <PropertyValue Property="Value" Path="Requester"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Currency"/>
+              <PropertyValue Property="Value" Path="CurrencyCode"/>
+            </Record>
+          </Collection>
+        </Annotation>
+
+        <Annotation Term="UI.FieldGroup" Qualifier="ApprovalDetails">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="Designated Approver"/>
+                  <PropertyValue Property="Value" Path="Approver"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="Decision Note"/>
+                  <PropertyValue Property="Value" Path="DecisionNote"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="Decided At"/>
+                  <PropertyValue Property="Value" Path="DecidedAt"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Label" String="Created At"/>
+                  <PropertyValue Property="Value" Path="CreatedAt"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.CollectionFacet">
+              <PropertyValue Property="ID" String="GeneralSection"/>
+              <PropertyValue Property="Label" String="Requisition Details"/>
+              <PropertyValue Property="Facets">
+                <Collection>
+                  <Record Type="UI.ReferenceFacet">
+                    <PropertyValue Property="ID" String="GeneralGroup"/>
+                    <PropertyValue Property="Label" String="General Information"/>
+                    <PropertyValue Property="Target" AnnotationPath="@UI.Identification"/>
+                  </Record>
+                  <Record Type="UI.ReferenceFacet">
+                    <PropertyValue Property="ID" String="ApprovalGroup"/>
+                    <PropertyValue Property="Label" String="Approval Routing"/>
+                    <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#ApprovalDetails"/>
+                  </Record>
+                </Collection>
+              </PropertyValue>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="ItemsFacet"/>
+              <PropertyValue Property="Label" String="Line Items"/>
+              <PropertyValue Property="Target" AnnotationPath="_Item/@UI.LineItem"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/ItemUuid">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/ReqUuid">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/ItemNo">
+        <Annotation Term="Common.Label" String="Item"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/Material">
+        <Annotation Term="Common.Label" String="Material"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/ItemText">
+        <Annotation Term="Common.Label" String="Description"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/Plant">
+        <Annotation Term="Common.Label" String="Plant"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/Quantity">
+        <Annotation Term="Common.Label" String="Quantity"/>
+        <Annotation Term="Measures.Unit" Path="Uom"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/Uom">
+        <Annotation Term="Common.Label" String="Unit"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/UnitPrice">
+        <Annotation Term="Common.Label" String="Unit Price"/>
+        <Annotation Term="Measures.ISOCurrency" Path="CurrencyCode"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/NetAmount">
+        <Annotation Term="Common.Label" String="Net Amount"/>
+        <Annotation Term="Measures.ISOCurrency" Path="CurrencyCode"/>
+      </Annotations>
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType/DeliveryDate">
+        <Annotation Term="Common.Label" String="Delivery Date"/>
+      </Annotations>
+
+      <Annotations Target="SAP__self.PurchaseRequisitionItemType">
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Line Item"/>
+            <PropertyValue Property="TypeNamePlural" String="Line Items"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="ItemNo"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="ItemText"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Item"/>
+              <PropertyValue Property="Value" Path="ItemNo"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Material"/>
+              <PropertyValue Property="Value" Path="Material"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Description"/>
+              <PropertyValue Property="Value" Path="ItemText"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Plant"/>
+              <PropertyValue Property="Value" Path="Plant"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Low"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Quantity"/>
+              <PropertyValue Property="Value" Path="Quantity"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Unit Price"/>
+              <PropertyValue Property="Value" Path="UnitPrice"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Net Amount"/>
+              <PropertyValue Property="Value" Path="NetAmount"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Delivery Date"/>
+              <PropertyValue Property="Value" Path="DeliveryDate"/>
+              <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/Medium"/>
+            </Record>
+          </Collection>
+        </Annotation>
+
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Item"/>
+              <PropertyValue Property="Value" Path="ItemNo"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Material"/>
+              <PropertyValue Property="Value" Path="Material"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Description"/>
+              <PropertyValue Property="Value" Path="ItemText"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Plant"/>
+              <PropertyValue Property="Value" Path="Plant"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Quantity"/>
+              <PropertyValue Property="Value" Path="Quantity"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Unit Price"/>
+              <PropertyValue Property="Value" Path="UnitPrice"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Net Amount"/>
+              <PropertyValue Property="Value" Path="NetAmount"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Label" String="Delivery Date"/>
+              <PropertyValue Property="Value" Path="DeliveryDate"/>
+            </Record>
+          </Collection>
+        </Annotation>
+
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="ID" String="ItemIdentification"/>
+              <PropertyValue Property="Label" String="Line Item Details"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.Identification"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

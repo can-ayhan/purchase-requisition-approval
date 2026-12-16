@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Lint ABAP Cloud objects (abaplint)
+        run: npx --yes @abaplint/cli abaplint.json
+
+      - name: Install Fiori elements OData V4 app dependencies
+        working-directory: app
+        run: npm ci
+
+      - name: Run OData V4 service and lifecycle tests
+        working-directory: app
+        run: npm test

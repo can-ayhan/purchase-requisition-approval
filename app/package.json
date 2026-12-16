@@ -1,0 +1,14 @@
+{
+  "name": "zpr-approval-fiori",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SAP Fiori elements OData V4 UI for Purchase Requisition Approval (ZUI_PURCHASEREQ_O4)",
+  "scripts": {
+    "start": "ui5 serve --port 8080 -o index.html",
+    "test": "node --test test/odata_service.test.mjs"
+  },
+  "devDependencies": {
+    "@sap-ux/ui5-middleware-fe-mockserver": "^2.2.80",
+    "@ui5/cli": "^4.0.10"
+  }
+}

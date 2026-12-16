@@ -1,0 +1,42 @@
+[
+  {
+    "CostCenter": "CC-1000",
+    "CostCenterName": "Platform Engineering",
+    "Department": "Engineering",
+    "BudgetLimit": 25000.00,
+    "CurrencyCode": "EUR",
+    "Approver": "M.KOWALSKI"
+  },
+  {
+    "CostCenter": "CC-2000",
+    "CostCenterName": "Quality Laboratory",
+    "Department": "Operations",
+    "BudgetLimit": 15000.00,
+    "CurrencyCode": "EUR",
+    "Approver": "A.NOWAK"
+  },
+  {
+    "CostCenter": "CC-3100",
+    "CostCenterName": "Plant Maintenance",
+    "Department": "Manufacturing",
+    "BudgetLimit": 40000.00,
+    "CurrencyCode": "EUR",
+    "Approver": "H.SCHMIDT"
+  },
+  {
+    "CostCenter": "CC-4200",
+    "CostCenterName": "Network Infrastructure",
+    "Department": "IT",
+    "BudgetLimit": 30000.00,
+    "CurrencyCode": "EUR",
+    "Approver": "M.KOWALSKI"
+  },
+  {
+    "CostCenter": "CC-5000",
+    "CostCenterName": "Warehouse Logistics",
+    "Department": "Supply Chain",
+    "BudgetLimit": 12000.00,
+    "CurrencyCode": "EUR",
+    "Approver": "K.ZIELINSKA"
+  }
+]

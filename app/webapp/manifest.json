@@ -1,0 +1,154 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "zpr.approval",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_purchasereq_o4/srvd/sap/zui_purchasereq_o4/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "sap-icon://request"
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zpr.approval.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "PurchaseRequisitionList",
+          "target": "PurchaseRequisitionList"
+        },
+        {
+          "pattern": "PurchaseRequisition({key}):?query:",
+          "name": "PurchaseRequisitionObjectPage",
+          "target": "PurchaseRequisitionObjectPage"
+        },
+        {
+          "pattern": "PurchaseRequisition({key})/_Item({key2}):?query:",
+          "name": "PurchaseRequisitionItemObjectPage",
+          "target": "PurchaseRequisitionItemObjectPage"
+        }
+      ],
+      "targets": {
+        "PurchaseRequisitionList": {
+          "type": "Component",
+          "id": "PurchaseRequisitionList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/PurchaseRequisition",
+              "initialLoad": "Enabled",
+              "variantManagement": "None",
+              "navigation": {
+                "PurchaseRequisition": {
+                  "detail": {
+                    "route": "PurchaseRequisitionObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "Single"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "PurchaseRequisitionObjectPage": {
+          "type": "Component",
+          "id": "PurchaseRequisitionObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/PurchaseRequisition",
+              "editableHeaderContent": false,
+              "navigation": {
+                "_Item": {
+                  "detail": {
+                    "route": "PurchaseRequisitionItemObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "_Item/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "PurchaseRequisitionItemObjectPage": {
+          "type": "Component",
+          "id": "PurchaseRequisitionItemObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/PurchaseRequisition/_Item"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}

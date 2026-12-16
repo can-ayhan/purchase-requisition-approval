@@ -1,0 +1,6 @@
+[
+  { "Status": "O", "StatusText": "Open" },
+  { "Status": "P", "StatusText": "Pending Approval" },
+  { "Status": "A", "StatusText": "Approved" },
+  { "Status": "R", "StatusText": "Rejected" }
+]
