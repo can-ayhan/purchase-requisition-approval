@@ -1,0 +1,95 @@
+{
+  "global": {
+    "files": "/src/**/*.*",
+    "exclude": [
+      "/src/zbp_i_purchasereqtp.*"
+    ]
+  },
+  "dependencies": [
+    {
+      "url": "https://github.com/abaplint/deps",
+      "folder": "/deps",
+      "files": "/src/**/*.*"
+    }
+  ],
+  "syntax": {
+    "version": "Cloud",
+    "errorNamespace": "^(Z|Y|LCL_|TY_|LIF_|LTC_)"
+  },
+  "rules": {
+    "avoid_use": {
+      "define": true,
+      "statics": true,
+      "defaultKey": true,
+      "break": true,
+      "describeLines": true
+    },
+    "check_syntax": true,
+    "class_attribute_names": false,
+    "cloud_types": true,
+    "colon_missing_space": true,
+    "contains_tab": true,
+    "double_space": false,
+    "empty_statement": true,
+    "Exporting": false,
+    "functional_writing": true,
+    "global_class": true,
+    "identical_form_names": true,
+    "in_statement_indentation": false,
+    "indentation": true,
+    "inline_data_old_versions": true,
+    "keep_single_parameter_on_one_line": false,
+    "keyword_case": {
+      "style": "upper",
+      "ignoreExceptions": true,
+      "ignoreLowerClassImplmentationStatement": false,
+      "ignoreGlobalClassDefinition": false,
+      "ignoreGlobalInterface": false,
+      "ignoreFunctionModuleName": false,
+      "ignoreGlobalClassBoundaries": false,
+      "ignoreKeywords": []
+    },
+    "line_length": {
+      "length": 140
+    },
+    "max_one_statement": true,
+    "method_length": {
+      "statements": 80,
+      "errorWhenEmpty": false,
+      "ignoreTestClasses": true,
+      "checkForms": true
+    },
+    "mix_returning": true,
+    "msag_consistency": true,
+    "nesting": {
+      "depth": 5
+    },
+    "obsolete_statement": {
+      "refresh": true,
+      "compute": true,
+      "add": true,
+      "subtract": true,
+      "multiply": true,
+      "divide": true,
+      "move": true,
+      "occurences": true
+    },
+    "parser_error": true,
+    "preferred_compare_operator": true,
+    "release_idoc": true,
+    "short_case": {
+      "length": 1,
+      "allow": []
+    },
+    "space_before_colon": true,
+    "space_before_dot": false,
+    "sql_escape_host_variables": true,
+    "start_at_tab": false,
+    "superclass_final": true,
+    "tabl_enhancement_category": false,
+    "unreachable_code": true,
+    "use_new": true,
+    "when_others_last": true,
+    "xml_consistency": true
+  }
+}

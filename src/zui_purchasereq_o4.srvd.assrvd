@@ -1,0 +1,7 @@
+@EndUserText.label: 'Purchase Requisition Approval Service'
+define service ZUI_PURCHASEREQ_O4 {
+  expose ZC_PurchaseReqTP     as PurchaseRequisition;
+  expose ZC_PurchaseReqItemTP as PurchaseRequisitionItem;
+  expose ZI_PR_CostCenter     as CostCenter;
+  expose ZI_PR_StatusVH       as ApprovalStatus;
+}

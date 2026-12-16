@@ -1,0 +1,133 @@
+managed implementation in class zbp_i_purchasereqtp unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZI_PurchaseReqTP alias Requisition
+persistent table zpr_req_hdr
+draft table zpr_req_hdr_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global, instance )
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+
+  association _Item { create ( features : instance ); with draft; }
+
+  field ( numbering : managed, readonly ) ReqUuid;
+  field ( readonly )
+    ReqId,
+    BudgetLimit,
+    TotalAmount,
+    Status,
+    StatusCriticality,
+    Approver,
+    DecisionNote,
+    DecidedAt,
+    CreatedBy,
+    CreatedAt,
+    LocalLastChangedBy,
+    LocalLastChangedAt,
+    LastChangedAt;
+
+  field ( mandatory ) Description, CostCenter, CurrencyCode;
+
+  action ( features : instance, authorization : update ) submit result [1] $self;
+  action ( features : instance, authorization : update ) approve parameter ZA_PR_DecisionParam result [1] $self;
+  action ( features : instance, authorization : update ) reject parameter ZA_PR_DecisionParam result [1] $self;
+  internal action recalculateTotal;
+
+  determination setInitialValues on modify { create; }
+  determination syncCostCenter on modify { create; field CostCenter; }
+  determination assignReqId on save { create; }
+
+  validation validateHeader on save { create; update; field Description, CostCenter, CurrencyCode; }
+  validation validateBudget on save { create; update; }
+  validation validateStatus on save { create; update; field Status; }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation validateHeader;
+    validation validateBudget;
+    validation validateStatus;
+    validation Item~validateQuantityAndPrice;
+    validation Item~validateDeliveryDate;
+  }
+
+  side effects
+  {
+    field CostCenter affects field BudgetLimit, field CurrencyCode, field Approver;
+  }
+
+  mapping for zpr_req_hdr
+  {
+    ReqUuid            = req_uuid;
+    ReqId              = req_id;
+    Description        = description;
+    Requester          = requester;
+    CostCenter         = cost_center;
+    BudgetLimit        = budget_limit;
+    TotalAmount        = total_amount;
+    CurrencyCode       = currency_code;
+    Status             = status;
+    Approver           = approver;
+    DecisionNote       = decision_note;
+    DecidedAt          = decided_at;
+    CreatedBy          = created_by;
+    CreatedAt          = created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt      = last_changed_at;
+  }
+}
+
+define behavior for ZI_PurchaseReqItemTP alias Item
+persistent table zpr_req_itm
+draft table zpr_req_itm_d
+etag master LocalLastChangedAt
+lock dependent by _Requisition
+authorization dependent by _Requisition
+{
+  update ( features : instance );
+  delete ( features : instance );
+
+  association _Requisition { with draft; }
+
+  field ( numbering : managed, readonly ) ItemUuid;
+  field ( readonly ) ReqUuid, ItemNo, NetAmount, CurrencyCode, LocalLastChangedAt;
+  field ( mandatory ) ItemText, Quantity, Uom, UnitPrice, DeliveryDate;
+
+  determination setItemDefaults on modify { create; }
+  determination calculateAmounts on modify { create; delete; field Quantity, UnitPrice; }
+
+  validation validateQuantityAndPrice on save { create; update; field Quantity, Uom, UnitPrice; }
+  validation validateDeliveryDate on save { create; update; field DeliveryDate; }
+
+  side effects
+  {
+    field Quantity  affects field NetAmount, entity _Requisition;
+    field UnitPrice affects field NetAmount, entity _Requisition;
+  }
+
+  mapping for zpr_req_itm
+  {
+    ItemUuid           = item_uuid;
+    ReqUuid            = req_uuid;
+    ItemNo             = item_no;
+    Material           = material;
+    ItemText           = item_text;
+    Plant              = plant;
+    Quantity           = quantity;
+    Uom                = uom;
+    UnitPrice          = unit_price;
+    NetAmount          = net_amount;
+    CurrencyCode       = currency_code;
+    DeliveryDate       = delivery_date;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

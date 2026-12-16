@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZPR_MSG</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Purchase Requisition Approval Messages</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Enter a description for the purchase requisition.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Cost center &amp;1 does not exist.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Total amount &amp;1 &amp;2 exceeds cost center &amp;3 budget (&amp;4).</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Add at least one line item before submitting requisition &amp;1.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Item &amp;1: quantity must be greater than zero.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Item &amp;1: unit price must be greater than zero.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Item &amp;1: delivery date &amp;2 cannot be earlier than &amp;3.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Unknown approval status &amp;1 on requisition &amp;2.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Cannot execute &amp;1 while requisition &amp;2 has status &amp;3.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Provide a decision note when rejecting requisition &amp;1.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Requisition &amp;1 routed to &amp;2 for approval.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZPR_MSG</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Requisition &amp;1 &amp;2.</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,33 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+
+define behavior for ZC_PurchaseReqTP alias PurchaseRequisition
+use etag
+{
+  use create;
+  use update;
+  use delete;
+
+  use action submit;
+  use action approve;
+  use action reject;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Item { create; with draft; }
+}
+
+define behavior for ZC_PurchaseReqItemTP alias PurchaseRequisitionItem
+use etag
+{
+  use update;
+  use delete;
+
+  use association _Requisition { with draft; }
+}
