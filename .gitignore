@@ -1,0 +1,21 @@
+# Local documents (never commit personal files)
+*.pdf
+
+# abaplint cloned dependencies
+/deps/
+
+# Node / UI5 Fiori preview dependencies
+node_modules/
+app/node_modules/
+app/dist/
+.ui5/
+
+# Python / scratch
+__pycache__/
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

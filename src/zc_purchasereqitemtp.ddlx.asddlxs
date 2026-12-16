@@ -1,0 +1,86 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Line Item',
+    typeNamePlural: 'Line Items',
+    title: { type: #STANDARD, value: 'ItemNo' },
+    description: { type: #STANDARD, value: 'ItemText' }
+  },
+  presentationVariant: [{
+    sortOrder: [{ by: 'ItemNo', direction: #ASC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate entity ZC_PurchaseReqItemTP with
+{
+  @UI.facet: [{
+    id: 'ItemIdentification',
+    purpose: #STANDARD,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Line Item Details',
+    position: 10
+  }]
+
+  @UI.hidden: true
+  ItemUuid;
+
+  @UI.hidden: true
+  ReqUuid;
+
+  @UI: {
+    lineItem: [{ position: 10, importance: #HIGH, label: 'Item' }],
+    identification: [{ position: 10, label: 'Item' }]
+  }
+  ItemNo;
+
+  @UI: {
+    lineItem: [{ position: 20, importance: #MEDIUM, label: 'Material' }],
+    identification: [{ position: 20, label: 'Material' }]
+  }
+  Material;
+
+  @UI: {
+    lineItem: [{ position: 30, importance: #HIGH, label: 'Description' }],
+    identification: [{ position: 30, label: 'Description' }]
+  }
+  ItemText;
+
+  @UI: {
+    lineItem: [{ position: 40, importance: #LOW, label: 'Plant' }],
+    identification: [{ position: 40, label: 'Plant' }]
+  }
+  Plant;
+
+  @UI: {
+    lineItem: [{ position: 50, importance: #HIGH, label: 'Quantity' }],
+    identification: [{ position: 50, label: 'Quantity' }]
+  }
+  Quantity;
+
+  @UI.identification: [{ position: 55, label: 'Unit' }]
+  Uom;
+
+  @UI: {
+    lineItem: [{ position: 60, importance: #MEDIUM, label: 'Unit Price' }],
+    identification: [{ position: 60, label: 'Unit Price' }]
+  }
+  UnitPrice;
+
+  @UI: {
+    lineItem: [{ position: 70, importance: #HIGH, label: 'Net Amount' }],
+    identification: [{ position: 70, label: 'Net Amount' }]
+  }
+  NetAmount;
+
+  @UI.hidden: true
+  CurrencyCode;
+
+  @UI: {
+    lineItem: [{ position: 80, importance: #MEDIUM, label: 'Delivery Date' }],
+    identification: [{ position: 80, label: 'Delivery Date' }]
+  }
+  DeliveryDate;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

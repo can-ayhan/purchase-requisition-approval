@@ -1,0 +1,168 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Purchase Requisition',
+    typeNamePlural: 'Purchase Requisitions',
+    title: { type: #STANDARD, value: 'ReqId' },
+    description: { type: #STANDARD, value: 'Description' }
+  },
+  presentationVariant: [{
+    sortOrder: [{ by: 'ReqId', direction: #DESC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate entity ZC_PurchaseReqTP with
+{
+  @UI.facet: [
+    {
+      id: 'HeaderTotal',
+      purpose: #HEADER,
+      type: #DATAPOINT_REFERENCE,
+      position: 10,
+      targetQualifier: 'TotalAmountData'
+    },
+    {
+      id: 'HeaderBudget',
+      purpose: #HEADER,
+      type: #DATAPOINT_REFERENCE,
+      position: 20,
+      targetQualifier: 'BudgetData'
+    },
+    {
+      id: 'HeaderStatus',
+      purpose: #HEADER,
+      type: #DATAPOINT_REFERENCE,
+      position: 30,
+      targetQualifier: 'StatusData'
+    },
+    {
+      id: 'GeneralSection',
+      type: #COLLECTION,
+      label: 'Requisition Details',
+      position: 10
+    },
+    {
+      id: 'GeneralGroup',
+      parentId: 'GeneralSection',
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'General Information',
+      position: 10
+    },
+    {
+      id: 'ApprovalGroup',
+      parentId: 'GeneralSection',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'ApprovalDetails',
+      label: 'Approval Routing',
+      position: 20
+    },
+    {
+      id: 'ItemsFacet',
+      type: #LINEITEM_REFERENCE,
+      label: 'Line Items',
+      position: 20,
+      targetElement: '_Item'
+    }
+  ]
+
+  @UI.hidden: true
+  ReqUuid;
+
+  @UI: {
+    lineItem: [
+      { position: 10, importance: #HIGH, label: 'Requisition' },
+      { type: #FOR_ACTION, dataAction: 'submit',  label: 'Submit for Approval', position: 10 },
+      { type: #FOR_ACTION, dataAction: 'approve', label: 'Approve',             position: 20 },
+      { type: #FOR_ACTION, dataAction: 'reject',  label: 'Reject',              position: 30 }
+    ],
+    identification: [
+      { position: 10, label: 'Requisition' },
+      { type: #FOR_ACTION, dataAction: 'submit',  label: 'Submit for Approval', position: 10 },
+      { type: #FOR_ACTION, dataAction: 'approve', label: 'Approve',             position: 20 },
+      { type: #FOR_ACTION, dataAction: 'reject',  label: 'Reject',              position: 30 }
+    ]
+  }
+  ReqId;
+
+  @UI: {
+    lineItem: [{ position: 20, importance: #HIGH, label: 'Description' }],
+    identification: [{ position: 20, label: 'Description' }]
+  }
+  Description;
+
+  @UI: {
+    lineItem: [{ position: 30, importance: #MEDIUM, label: 'Cost Center' }],
+    identification: [{ position: 30, label: 'Cost Center' }],
+    selectionField: [{ position: 20 }]
+  }
+  CostCenter;
+
+  @UI: {
+    lineItem: [{ position: 40, importance: #MEDIUM, label: 'Requester' }],
+    identification: [{ position: 40, label: 'Requester' }],
+    selectionField: [{ position: 30 }]
+  }
+  Requester;
+
+  @UI: {
+    lineItem: [{ position: 50, importance: #HIGH, label: 'Total Amount' }],
+    dataPoint: { qualifier: 'TotalAmountData', title: 'Total Amount' }
+  }
+  TotalAmount;
+
+  @UI: {
+    lineItem: [{ position: 60, importance: #MEDIUM, label: 'Cost Center Budget' }],
+    dataPoint: { qualifier: 'BudgetData', title: 'Cost Center Budget' }
+  }
+  BudgetLimit;
+
+  @UI.identification: [{ position: 50, label: 'Currency' }]
+  CurrencyCode;
+
+  @UI: {
+    lineItem: [{
+      position: 70,
+      importance: #HIGH,
+      label: 'Status',
+      criticality: 'StatusCriticality',
+      criticalityRepresentation: #WITH_ICON
+    }],
+    selectionField: [{ position: 10 }],
+    dataPoint: {
+      qualifier: 'StatusData',
+      title: 'Approval Status',
+      criticality: 'StatusCriticality'
+    }
+  }
+  Status;
+
+  @UI.hidden: true
+  StatusCriticality;
+
+  @UI: {
+    lineItem: [{ position: 80, importance: #LOW, label: 'Approver' }],
+    fieldGroup: [{ qualifier: 'ApprovalDetails', position: 10, label: 'Designated Approver' }]
+  }
+  Approver;
+
+  @UI.fieldGroup: [{ qualifier: 'ApprovalDetails', position: 20, label: 'Decision Note' }]
+  DecisionNote;
+
+  @UI.fieldGroup: [{ qualifier: 'ApprovalDetails', position: 30, label: 'Decided At' }]
+  DecidedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'ApprovalDetails', position: 40, label: 'Created At' }]
+  CreatedAt;
+
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.hidden: true
+  LocalLastChangedBy;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  LastChangedAt;
+}
